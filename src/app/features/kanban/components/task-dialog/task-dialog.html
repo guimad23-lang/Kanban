@@ -1,0 +1,72 @@
+<h3>{{ task ? 'Editar tarefa' : 'Nova tarefa' }}</h3>
+<!--
+  O título muda dinamicamente:
+  - Se existir uma task → aparece "Editar tarefa"
+  - Se NÃO existir → aparece "Nova tarefa"
+-->
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <!--
+    O formulário está vinculado ao FormGroup vindo do componente.
+    Quando o usuário enviar (submit), chama o método submit().
+  -->
+  <div class="dialog-content">
+
+  <label>
+    Título*
+    <input formControlName="title" type="text" />
+    <!-- Campo obrigatório, pois no FormGroup tem Validators.required -->
+  </label>
+  
+  <label>
+    Descrição
+    <textarea formControlName="description" rows="3" maxlength="150"></textarea>
+    <!-- Campo opcional para detalhar a tarefa -->
+  </label>
+
+  <label>
+    Prioridade
+    <select formControlName="priority">
+      <!--
+        Campo select com as opções de prioridade.
+        O valor padrão é "medium", conforme o FormGroup do componente.
+      -->
+      <option value="Baixa">Baixa</option>
+      <option value="Média">Média</option>
+      <option value="Alta">Alta</option>
+      <option value="Urgente">Urgente</option>
+    </select>
+  </label>
+
+  <label>
+    Responsável*
+    <input formControlName="responsible" type="text" />
+    <!-- Campo obrigatório para indicar quem ficará responsável pela tarefa -->
+  </label>
+
+  <label>
+    Tags (separadas por vírgula)
+    <input formControlName="tags" type="text" />
+    <!--
+      O usuário digita tags separadas por vírgula, ex: "frontend, urgente".
+      O componente converte isso em array ao salvar.
+    -->
+  </label>
+
+  </div>
+
+  <div class="actions">
+    <!-- Botão que dispara o output cancel -->
+    <button type="button" class="cancel-button" (click)="cancel.emit()">Cancelar</button>
+
+    <!--
+      Botão principal do formulário.
+      - Texto muda dependendo se está editando ou criando
+      - Disabled se o formulário for inválido
+    -->
+    <button type="submit" class="save-button" [disabled]="form.invalid" [class.is-valid]="form.valid">
+      {{ task ? 'Salvar' : 'Criar' }}
+    </button>
+  </div>
+</form>
+

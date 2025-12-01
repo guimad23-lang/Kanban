@@ -1,0 +1,24 @@
+<div class="column">
+  <header>
+    <h3>{{ column.title }}</h3>
+    <button class="add" (click)="onCreate()">+ Nova</button>
+  </header>
+
+  <div 
+    class="tasks"
+    cdkDropList
+    [id]="column.id"
+    [cdkDropListData]="column.tasks"
+    [cdkDropListConnectedTo]="connectedTo"
+    (cdkDropListDropped)="onDrop($event)"
+  >
+    <app-task-card
+        *ngFor="let task of column.tasks" 
+        [task]="task"
+        (edit)="onEdit(task)"
+        (delete)="onDelete(task.id)"
+        cdkDrag 
+        [cdkDragData]="task">
+    </app-task-card>
+  </div>
+</div>

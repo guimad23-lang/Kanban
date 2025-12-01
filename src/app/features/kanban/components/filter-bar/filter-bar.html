@@ -1,0 +1,46 @@
+<!-- 
+  Formulário que usa o FormGroup criado no componente TypeScript.
+  Cada input/select está ligado a um campo do formulário via formControlName.
+-->
+<form [formGroup]="form" class="filter-bar">
+
+  <!-- 
+    Campo de texto para buscar tarefas por título ou descrição.
+    - Conectado ao controle "search" do formulário.
+  -->
+  <input formControlName="search" type="text" placeholder="Buscar..." />
+
+  <!-- 
+    Select para filtrar por TAG.
+    - Depois, gera opções dinamicamente a partir do array "tags" recebido via @Input.
+  -->
+  <select formControlName="tag">
+    <option value="all">Tag</option>
+    <!-- 
+      *ngFor percorre a lista de tags recebida do componente pai.
+      Cada tag vira uma option no select.
+    -->
+    <option *ngFor="let tag of tags" [value]="tag">{{ tag }}</option>
+  </select>
+
+  <!-- 
+    Select para filtrar por responsável.
+    - Responsáveis são enviados pelo componente pai.
+  -->
+  <select formControlName="responsible">
+    <option value="all">Responsável</option>
+    <!-- Lista dinâmica de responsáveis -->
+    <option *ngFor="let r of responsibles" [value]="r">{{ r }}</option>
+  </select>
+
+  <!-- 
+    Select para filtrar por prioridade da tarefa.
+    - Prioridades vêm da lista enviada pelo componente pai (ou default).
+  -->
+  <select formControlName="priority">
+    <option value="all">Prioridade</option>
+    <!-- Lista dinâmica de prioridades -->
+    <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+  </select>
+
+</form>

@@ -1,0 +1,62 @@
+<!-- 
+  Container principal do board.
+  *ngIf: só mostra tudo após a vm$ emitir valores.
+  "vm" é a view model contendo board, filtros, colunas, etc.
+-->
+<div class="board-shell" *ngIf="vm$ | async as vm">
+
+  <!-- Cabeçalho do board -->
+  <header class="board-header">
+    <div>
+      <h1>Olá, {{ userName }}</h1> 
+      <p class="subtitle">Acompanhe e mova tarefas com Drag & Drop</p>
+    </div>
+    <button class="logout-btn" (click)="onLogout()"> Sair <i class="fas fa-sign-out-alt"></i> </button>
+
+    <!-- 
+      Componente da barra de filtros.
+      Envia listas de tags, responsáveis e prioridades.
+      Emite o evento "filterChange" sempre que os filtros mudam.
+    -->
+    <app-filter-bar
+      [tags]="vm.tags"
+      [responsibles]="vm.responsibles"
+      [priorities]="vm.priorities"
+      (filterChange)="onFilterChange($event)">
+    </app-filter-bar>
+  </header>
+
+  <!-- Container das colunas do kanban -->
+  <!-- cdkDropListGroup permite drag & drop entre as colunas -->
+  <div class="columns" cdkDropListGroup>
+
+    <!-- 
+      Percorre cada coluna do board filtrado.
+      Se filteredBoard for null, usa array vazio.
+    -->
+    <app-column
+      *ngFor="let column of vm.filteredBoard?.columns || []"
+      [column]="column"
+      [connectedTo]="connectedTo(vm.filteredBoard?.columns)"
+      (createTask)="openCreate($event)"
+      (editTask)="openEdit(column.id, $event)"
+      (deleteTask)="deleteTask(column.id, $event)"
+      (dropTask)="drop($event)">
+    </app-column>
+
+  </div>
+</div>
+
+<!-- Modal de criação/edição de tarefas -->
+<!-- Só aparece se dialogOpen for true -->
+<app-modal *ngIf="dialogOpen" (close)="closeDialog()">
+
+  <!-- Componente que contém o formulário da tarefa -->
+  <app-task-dialog
+    [task]="dialogTask"
+    (save)="saveTask($event)"
+    (cancel)="closeDialog()">
+  </app-task-dialog>
+
+</app-modal>
+

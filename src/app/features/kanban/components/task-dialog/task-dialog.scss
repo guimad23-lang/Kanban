@@ -1,0 +1,119 @@
+// Definição de Cores
+$dialog-bg: #ffffff;        // Fundo do modal (se o modal for estilizado separadamente)
+$text-primary: #212529;     // Texto principal
+$text-secondary: #b3b3b3;   // Labels e texto de apoio
+$border-color: #ced4da;     // Borda suave dos campos
+$input-bg-color: #f8f9fa;   // Fundo levemente cinza dos campos
+$accent-color: #007bff;     // Cor primária (Salvar)
+
+$dialog-max-height: 80vh;
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px; // Aumentar o gap para mais espaço entre os campos
+    color: $text-primary;
+    padding: 20px 0 0; // Padding interno, se o modal não tiver
+    height: 100%;
+    max-height: $dialog-max-height;
+
+    label {
+        display: flex;
+        flex-direction: column;
+        font-weight: 600;
+        color: $text-secondary; // Cor secundária para o rótulo
+        font-size: 0.9rem; // Tamanho um pouco menor para rótulos
+        gap: 6px; // Mais espaço entre o rótulo e o campo
+    }
+
+    .dialog-content {
+        overflow-y: auto; 
+        // Garante que o conteúdo rolavel ocupe o espaço restante do formulário
+        flex-grow: 1; 
+        padding-right: 15px; // Padding para evitar que o scrollbar toque nos campos
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    input,
+    textarea,
+    select {
+        box-sizing: border-box;
+        // Campos de entrada claros e com bordas suaves
+        border: 1px solid $border-color;
+        background-color: $input-bg-color; 
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 1rem; // Tamanho padrão e legível
+        color: $text-primary;
+
+        &:focus {
+            outline: none;
+            border-color: $accent-color; // Foca na cor primária
+            box-shadow: 0 0 0 3px rgba($accent-color, 0.2);
+        }
+    }
+
+    textarea {
+        min-height: 120px; // Aumentar a altura mínima para descrição
+        resize: vertical; // Permite redimensionar apenas verticalmente
+    }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px; // Mais espaço antes dos botões
+        flex-shrink: 0; 
+        padding-top: 15px;
+        
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 0.95rem; 
+            font-weight: 600;
+            transition: background-color 0.3s, opacity 0.2s;
+        }
+
+        .save-button {
+            // Botão Primário (Salvar)
+            background-color: #ccc;
+            cursor: not-allowed;
+            color: #666; // Cinza quando desabilitado. Deus é mais.
+            &:hover {
+                background-color: darken($accent-color, 8%);
+            }
+        }
+
+        .save-button.is-valid:not([disabled]) {
+            background-color: #007bff; /* Azul vibrante */
+            color: white;
+            cursor: pointer; /* Muda o cursor para indicar que é clicável */
+        }
+
+        .save-button.is-valid:not([disabled]):hover {
+            /* Opcional: Aqui você pode colocar uma cor um pouco mais escura para o hover ATIVO */
+            background-color: #0056b3; 
+        }
+
+        .save-button:disabled:hover, .save-button[disabled]:hover {
+            /* Usa a mesma cor de fundo padrão que você definiu para o estado desativado */
+            background-color: #ccc; 
+            cursor: not-allowed;
+        }
+
+        .cancel-button {
+            // Botão Secundário (Cancelar)
+            background-color: $border-color; // Fundo cinza claro
+            color: $text-primary;
+            cursor: pointer;
+            
+            &:hover {
+                background-color: darken($border-color, 5%);
+            }
+        }
+    }
+
+}

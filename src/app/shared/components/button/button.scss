@@ -1,0 +1,10 @@
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+
+  &.primary { background: #1976d2; color: #fff; }
+  &.secondary { background: #eceff1; color: #37474f; }
+}

@@ -1,0 +1,95 @@
+$card-bg: #ffffff;          
+$card-border: #ced4da;      
+$text-primary: #212529;     
+$text-secondary: #282b2e;   
+$muted-color: #230525;      
+$danger-color: #dc3545;     
+
+:host {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.card {
+    background-color: $card-bg;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid $card-border;
+    color: $text-primary;
+    
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px); 
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2); 
+        cursor: grab;
+    }
+
+    .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .title {
+        font-weight: 600;
+        font-size: 1rem;
+        line-height: 1.3;
+        color: $text-primary;
+    }
+
+    .desc {
+        margin: 8px 0;
+        color: $text-secondary;
+        font-size: 0.9rem;
+    }
+
+    .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.75rem;
+        color: $muted-color;
+        margin-top: 10px;
+
+        .tags app-badge {
+            margin-right: 6px;
+        }
+    }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 10px;
+
+        button {
+            color: $text-secondary;
+            border: 1px solid $card-border;
+            background-color: transparent;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+
+            &:hover {
+                background-color: rgba($card-border, 0.5);
+                color: $text-primary;
+            }
+        }
+
+        .danger {
+            color: $danger-color;
+            border-color: rgba($danger-color, 0.5);
+            
+            &:hover {
+                background-color: rgba($danger-color, 0.15);
+                color: $danger-color;
+            }
+        }
+    }
+}

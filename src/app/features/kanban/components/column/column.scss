@@ -1,0 +1,90 @@
+$column-bg: #2c3e50;        
+$column-border: #495057;     
+$text-primary: #f8f9fa;      
+$text-secondary: #adb5bd;    
+$accent-color: #3498db;      
+
+$spacing: 12px;
+
+.column {
+    background-color: $column-bg; 
+    border-radius: 12px;
+    padding: 16px; 
+    border: 1px solid $column-border;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); 
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        color: $text-primary;
+        flex-shrink: 0;
+
+        h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .add {
+            border: 1px solid $column-border;
+            background-color: #495057;
+            color: $accent-color;
+            padding: 4px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.15s;
+
+            &:hover {
+                background-color: #5d6d7e;
+                transform: none;
+            }
+        }
+    }
+
+    .tasks {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        overflow-y: auto;
+        padding-right: 4px;
+        
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+        &::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+    }
+}
+
+app-task-card {
+    display: block;
+    margin-bottom: $spacing !important; 
+}
+
+.cdk-drag-preview {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    transform: rotate(2deg);
+    opacity: 0.9;
+    border: 1px solid $accent-color;
+}
+
+.cdk-drag-placeholder {
+    display: block !important;
+    width: 100% !important;
+    opacity: 0;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 2px dashed $accent-color;
+    margin-bottom: $spacing !important; 
+    margin-top: 0 !important;
+    border-radius: 12px;
+    min-height: 100px !important;
+    transition: background-color 0.2s;
+}

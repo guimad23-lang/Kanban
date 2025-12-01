@@ -1,0 +1,28 @@
+<div class="login-modal-overlay">
+  
+  <div class="login-modal-card">
+    
+    <h2>Acesso ao Kanban 📋</h2>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-group">
+        <label for="username">Usuário</label>
+        <input id="username" type="text" formControlName="username">
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input id="password" type="password" formControlName="password">
+      </div>
+
+      <p *ngIf="loginError" class="error-message">
+        Usuário ou senha inválidos.
+      </p>
+      
+      <button type="submit" [disabled]="!loginForm.valid">ENTRAR</button>
+    
+    </form>
+    
+  </div>
+</div>

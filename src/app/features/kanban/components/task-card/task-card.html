@@ -1,0 +1,57 @@
+<div class="card" cdkDrag [cdkDragData]="task">
+  <!-- 
+    TOPO DO CARTÃO
+    Exibe o título da tarefa e um badge mostrando a prioridade.
+    O badge usa a cor retornada pela função priorityColor(task.priority).
+  -->
+  <div class="top">
+    <!-- Título da tarefa -->
+    <span class="title">{{ task.title }}</span>
+
+    <!-- Badge de prioridade -->
+    <app-badge [color]="priorityColor(task.priority)">
+      {{ task.priority }}
+    </app-badge>
+  </div>
+
+  <!-- 
+    Descrição da tarefa.
+    Só aparece se task.description existir (ngIf)
+  -->
+  <p class="desc" *ngIf="task.description">
+    {{ task.description }}
+  </p>
+
+  <!-- 
+    Área de metadados da tarefa: responsável e tags.
+  -->
+  <div class="meta">
+
+    <!-- Exibe o responsável se a tarefa tiver alguém definido -->
+    <span *ngIf="task.responsible">👤 {{ task.responsible }}</span>
+
+    <!-- Lista de tags -->
+    <span class="tags">
+      <!-- 
+        Para cada tag da tarefa, renderiza um badge cinza e com #.
+      -->
+      <app-badge *ngFor="let tag of task.tags" color="gray">
+        #{{ tag }}
+      </app-badge>
+    </span>
+  </div>
+
+  <!-- 
+    Ações do cartão:
+    - Editar
+    - Excluir
+    Os botões emitem eventos para o componente pai.
+  -->
+  <div class="actions">
+    <button (click)="edit.emit()">Editar</button>
+
+    <button class="danger" (click)="delete.emit()">
+      Excluir
+    </button>
+  </div>
+</div>
